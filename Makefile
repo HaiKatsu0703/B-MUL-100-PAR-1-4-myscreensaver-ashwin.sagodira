@@ -12,7 +12,7 @@ OBJ	=	$(SRC)
 NAME =	my_screensaver
 
 all:
-	gcc -o $(NAME) $(SRC) -lcsfml-graphics
+	gcc -o $(NAME) $(SRC) -lcsfml-graphics -g
 
 clean:
 	rm $(NAME)
