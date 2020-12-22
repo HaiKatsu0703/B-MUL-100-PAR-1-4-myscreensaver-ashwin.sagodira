@@ -12,8 +12,8 @@ int main()
             if (event.type == sfEvtClosed)
                 sfRenderWindow_close(window);
  }
-            sfRenderWindow_clear(window, sfRed);
-            sfRenderWindow_display(window);
+        sfRenderWindow_clear(window, sfRed);
+        sfRenderWindow_display(window);
     }
     sfRenderWindow_destroy(window);
     return 0;
