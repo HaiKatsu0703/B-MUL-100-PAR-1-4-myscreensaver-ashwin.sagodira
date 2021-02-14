@@ -5,14 +5,17 @@
 ## my_screensaver
 ##
 
-SRC	=	src/step1.c
+SRC	=	screen_saver.c	\
+		src/my_putstr.c
 
 OBJ	=	$(SRC)
 
 NAME =	my_screensaver
 
-all:
-	gcc -o $(NAME) $(SRC) -lcsfml-graphics -g
+$(NAME):
+		gcc -o $(NAME) $(SRC) -I include/ -lcsfml-graphics -l csfml-system -l csfml-window -g
+
+all: $(NAME)
 
 clean:
 	rm $(NAME)
@@ -25,4 +28,4 @@ clean:
 
 fclean: clean
 
-re: fclean
+re: fclean $(NAME)
