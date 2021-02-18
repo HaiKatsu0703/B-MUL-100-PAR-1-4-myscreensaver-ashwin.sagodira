@@ -1,0 +1,57 @@
+#include "screensaver_old.h"
+
+void my_put_pixel(framebuffer_t *framebuffer, unsigned int x, unsigned int y, sfColor color)
+{
+    framebuffer->pixels[(framebuffer->width * y + x) * 4] = color.r;
+    framebuffer->pixels[(framebuffer->width * y + x) * 4 + 1] = color.g;
+    framebuffer->pixels[(framebuffer->width * y + x) * 4 + 2] = color.b;
+    framebuffer->pixels[(framebuffer->width * y + x) * 4 + 3] = color.a;
+}
+
+framebuffer_t *framebuffer_create()
+{
+    framebuffer_t *frame;
+    int i = 0;
+
+    frame = malloc(sizeof(framebuffer_t));
+    frame->width = 1280;
+    frame->height = 720;
+    frame->pixels = malloc(sizeof(sfUint8) * (frame->width * frame->height) * 4);
+    while (i < frame->width * frame->height * 4) {
+        frame->pixels[i] = 0;
+        i++;
+    }
+    return frame;
+}
+
+int draw_line(framebuffer_t *framebuffer, int x, int y)
+{
+}
+
+int main()
+{
+    framebuffer_t *frame = framebuffer_create();
+    sfEvent event;
+    sfVideoMode mode = {1280, 720, 32};
+    sfUint32 style = sfTitlebar | sfClose;
+    sfRenderWindow *window = sfRenderWindow_create(mode, "CSFML window", style, NULL);
+    sfTexture *text = sfTexture_create(1280, 720);
+    sfSprite *sprt = sfSprite_create();
+    sfRenderWindow_setFramerateLimit(window, 60);
+    int i = 0;
+    int y = 50;
+    while (sfRenderWindow_isOpen(window)) {
+        while (sfRenderWindow_pollEvent(window, &event))
+            if (event.type == sfEvtClosed)
+                sfRenderWindow_close(window);
+        sfRenderWindow_clear(window, sfBlack);
+        i+= 5;
+        my_put_pixel(frame, i, y, sfWhite);
+        sfTexture_updateFromPixels(text, frame->pixels, 1280, 720, 0, 0);
+        sfSprite_setTexture(sprt, text, sfFalse);
+        sfRenderWindow_drawSprite(window, sprt, NULL);
+        sfRenderWindow_display(window);
+    }
+    sfRenderWindow_destroy(window);
+    return 0;
+}
