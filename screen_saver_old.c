@@ -45,7 +45,7 @@ void window_is_open(framebuffer_t *frame, sfRenderWindow *window, int i, int y)
             if (event.type == sfEvtClosed)
                 sfRenderWindow_close(window);
         sfRenderWindow_clear(window, sfBlack);
-        i+= 5;
+        i+= 250;
         my_put_pixel(frame, i, y, sfWhite);
         sfTexture_updateFromPixels(text, frame->pixels, 1280, 720, 0, 0);
         sfSprite_setTexture(sprt, text, sfFalse);
