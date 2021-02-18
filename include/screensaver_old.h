@@ -17,4 +17,9 @@ typedef struct framebuffer_s {
     sfUint8 *pixels;
 }framebuffer_t;
 
+void destroy(sfSprite *sprt, sfRenderWindow *window);
+int my_putstr(char const *str);
+void info();
+
+
 #endif

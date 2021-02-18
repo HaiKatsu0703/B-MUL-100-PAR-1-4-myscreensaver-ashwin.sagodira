@@ -35,18 +35,11 @@ int draw_line(framebuffer_t *framebuffer, int x, int y)
 {
 }
 
-int main()
+void window_is_open(framebuffer_t *frame, sfRenderWindow *window, int i, int y)
 {
-    framebuffer_t *frame = framebuffer_create();
     sfEvent event;
-    sfVideoMode mode = {1280, 720, 32};
-    sfUint32 style = sfTitlebar | sfClose;
-    sfRenderWindow *window = sfRenderWindow_create(mode, "CSFML window", style, NULL);
     sfTexture *text = sfTexture_create(1280, 720);
     sfSprite *sprt = sfSprite_create();
-    sfRenderWindow_setFramerateLimit(window, 60);
-    int i = 0;
-    int y = 360;
     while (sfRenderWindow_isOpen(window)) {
         while (sfRenderWindow_pollEvent(window, &event))
             if (event.type == sfEvtClosed)
@@ -59,6 +52,18 @@ int main()
         sfRenderWindow_drawSprite(window, sprt, NULL);
         sfRenderWindow_display(window);
     }
-    sfRenderWindow_destroy(window);
+    destroy(sprt, window);
+}
+
+int main(int ac, char **var)
+{
+    framebuffer_t *frame = framebuffer_create();
+    sfVideoMode mode = {1280, 720, 32};
+    sfUint32 style = sfTitlebar | sfClose;
+    sfRenderWindow *window = sfRenderWindow_create(mode, "CSFML window", style, NULL);
+    sfRenderWindow_setFramerateLimit(window, 60);
+    int i = 0;
+    int y = 360;
+    window_is_open(frame, window, i, y);
     return 0;
 }

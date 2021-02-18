@@ -6,7 +6,8 @@
 ##
 
 SRC	=	screen_saver_old.c	\
-		src/my_putstr.c
+		src/my_putstr.c	\
+		src/info.c
 
 OBJ	=	$(SRC)
 
