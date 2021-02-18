@@ -46,7 +46,7 @@ int main()
     sfSprite *sprt = sfSprite_create();
     sfRenderWindow_setFramerateLimit(window, 60);
     int i = 0;
-    int y = 50;
+    int y = 360;
     while (sfRenderWindow_isOpen(window)) {
         while (sfRenderWindow_pollEvent(window, &event))
             if (event.type == sfEvtClosed)
