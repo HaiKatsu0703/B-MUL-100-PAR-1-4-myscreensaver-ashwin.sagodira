@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2020
+** screen_saver
+** File description:
+** screen_saver
+*/
+
 #include "screensaver_old.h"
 
 void my_put_pixel(framebuffer_t *framebuffer, unsigned int x, unsigned int y, sfColor color)
