@@ -31,8 +31,13 @@ framebuffer_t *framebuffer_create()
     return frame;
 }
 
-int draw_line(framebuffer_t *framebuffer, int x, int y)
+int draw_line(framebuffer_t *framebuffer, int x)
 {
+    if (x > 100000)
+        x = 0;
+    else
+        x += 250;
+    return x;
 }
 
 void window_is_open(framebuffer_t *frame, sfRenderWindow *window, int i, int y)
@@ -45,7 +50,7 @@ void window_is_open(framebuffer_t *frame, sfRenderWindow *window, int i, int y)
             if (event.type == sfEvtClosed)
                 sfRenderWindow_close(window);
         sfRenderWindow_clear(window, sfBlack);
-        i+= 250;
+        i += 50;
         my_put_pixel(frame, i, y, sfWhite);
         sfTexture_updateFromPixels(text, frame->pixels, 1280, 720, 0, 0);
         sfSprite_setTexture(sprt, text, sfFalse);
@@ -57,13 +62,16 @@ void window_is_open(framebuffer_t *frame, sfRenderWindow *window, int i, int y)
 
 int main(int ac, char **var)
 {
-    framebuffer_t *frame = framebuffer_create();
-    sfVideoMode mode = {1280, 720, 32};
-    sfUint32 style = sfTitlebar | sfClose;
-    sfRenderWindow *window = sfRenderWindow_create(mode, "CSFML window", style, NULL);
-    sfRenderWindow_setFramerateLimit(window, 60);
-    int i = 0;
-    int y = 360;
-    window_is_open(frame, window, i, y);
-    return 0;
+    if (ac == 2) {
+        info();
+        framebuffer_t *frame = framebuffer_create();
+        sfVideoMode mode = {1280, 720, 32};
+        sfUint32 style = sfTitlebar | sfClose;
+        sfRenderWindow *window = sfRenderWindow_create(mode, "CSFML window", style, NULL);
+        sfRenderWindow_setFramerateLimit(window, 60);
+        int i = 0;
+        int y = 360;
+        window_is_open(frame, window, i, y);
+        return 0;
+    }
 }
